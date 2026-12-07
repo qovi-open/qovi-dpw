@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Marc Gandar
-// FILEVER card_cam.dart · 2026-11-20 · lot 24 (W14c : ronds sur tout le pourtour ; lot 23 : W18, W13)
+// FILEVER card_cam.dart · 2026-11-26 · lot 33 (W19 : un toucher dans le cadre prend la photo) ; lot 24 (W14c : ronds sur tout le pourtour ; lot 23 : W18, W13)
 // Prise de vue d'une carte (W14, decisions de Marc 19.11) :
 //  1. camera ARRIERE de l'app (plugin camera, deja tire par flutter_zxing) avec
 //     un cadre au format carte ISO ID-1 (85,6 x 54 mm, rapport 1,586) : aucune
@@ -351,7 +351,17 @@ class _CamPageState extends State<_CamPage> {
                             c,
                             child: LayoutBuilder(builder: (context, box) {
                               final f = _frame(box.maxWidth / box.maxHeight);
-                              return CustomPaint(size: Size.infinite, painter: _FramePainter(f));
+                              // W19 (Marc 26.11) : un toucher DANS le cadre clair prend la
+                              // photo, comme le bouton ; hors du cadre, rien (pas de faux
+                              // declenchement en tenant le telephone).
+                              return GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTapUp: (d) {
+                                  final p = Offset(d.localPosition.dx / box.maxWidth, d.localPosition.dy / box.maxHeight);
+                                  if (f.contains(p)) _shoot();
+                                },
+                                child: CustomPaint(size: Size.infinite, painter: _FramePainter(f)),
+                              );
                             }),
                           ),
               ),

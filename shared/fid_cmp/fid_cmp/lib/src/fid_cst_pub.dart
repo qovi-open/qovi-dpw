@@ -34,6 +34,32 @@ const int k_Alone_ic   = 3; // Valide les demandes de login d'un site via une Ap
 const int k_OfL_ic     = 10; // Authentification sans connexion réseau
 const int k_Gen_Chk_ic = 9;  // Verifie l'existence d'une cle generique (fallback si type inconnu)
 const int k_x_ic       = 11; // Père de la classe
+// (25.11.2026, TLP.32 a2, decisions de Marc) deux types neufs. Les n° 4-8
+// et 12 sont pris par les cles Zen (o_cst.dart) : premiers libres = 13, 14.
+//   k_TuI : cle d'un site pour l'exemple TuI (jamais acceptee par le composant)
+//   k_GtW : cle d'acces au GtW (jamais acceptee ailleurs)
+// Chacune se COMPORTE comme son type de base (kBase_i3) : TuI = Login (QR,
+// vote), GtW = Alone (app sans cle privee, CH5). Seule la RECHERCHE change.
+const int k_TuI_ic     = 13;
+const int k_GtW_ic     = 14;
+
+/// Type de base d'une cle : le comportement (QR, mobile, CH5) suit ce type.
+int kBase_i3(Object? i3) {
+  final v = i3 is int ? i3 : int.tryParse('${i3 ?? ''}');
+  if (v == k_TuI_ic) return k_Login_ic;
+  if (v == k_GtW_ic) return k_Alone_ic;
+  return v ?? 0;
+}
+
+/// Types de cle ACCEPTES par un point d'entree, dans l'ordre de recherche
+/// (le point d'entree est designe par la cle publique generique qu'il envoie,
+/// Pub_ti3). UNE seule table : TuI -> TuI puis Login ; GtW -> GtW puis Alone
+/// (lot a : transition, le lot b retirera Alone) ; les autres -> eux-memes.
+List<int> kAccept_i3(int i3) {
+  if (i3 == k_TuI_ic) return const [k_TuI_ic, k_Login_ic];
+  if (i3 == k_GtW_ic) return const [k_GtW_ic, k_Alone_ic];
+  return [i3];
+}
 
 // ─────────────────────────────────────────────────────────────────────────
 // PROTOCOLE DE VOTE Go.i — CENTRALISÉ ICI le 15.07.2026
@@ -133,6 +159,10 @@ const String k_Login_Uc   = '6a9e175844d0ef2012fe7848af6c1924f1eb22fee7ac1ee8a58
 const String k_Alone_Uc   = '9f910f6f83725101eecb01ee034025daba6a2947fe33be4424376e0256c5d46c';
 const String k_Pairing_uc = '061a312923c080d156c006a8083e06c75d5ae30919f9b7d559f2ef48971fcded';
 const String k_OfL_Uc     = 'b910ae5d17d9d0a4391c833711b8237277e57fb991f0d0f9378a024fbcccdd15';
+// (25.11.2026, TLP.32 a2) cles publiques generiques des deux types neufs :
+// le client TuI envoie k_TuI_Uc, le client GtW envoie k_GtW_Uc.
+const String k_TuI_Uc     = '35856d6d61b3edfa50142a7603674b392192390016b1a9e3a7eab572d5f2325f';
+const String k_GtW_Uc     = 'f35a9995985eaf1e64c3b6115612cef0c0bf6782d261b9e2df5bd61bb30e0a0d';
 
 // Translation de l'UID d'un type de clé vers son No de classe interne
 // Port de Pub_ti3 (WL, tableau associatif global)
@@ -141,6 +171,8 @@ const Map<String, int> Pub_ti3 = {
   k_Alone_Uc: k_Alone_ic,
   k_Pairing_uc: k_Pairing_ic,
   k_OfL_Uc: k_OfL_ic,
+  k_TuI_Uc: k_TuI_ic,
+  k_GtW_Uc: k_GtW_ic,
 };
 
 // Validation d'un UID 256 bits (64 caractères hexadécimaux) — port de _U256_b
