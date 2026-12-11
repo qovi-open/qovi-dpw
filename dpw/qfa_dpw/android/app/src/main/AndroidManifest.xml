@@ -5,10 +5,16 @@
     <!-- (20.11.2026, lot 27) W17 : apres le remplissage, ramener l'app d'origine
          au premier plan (moveTaskToFront). Permission normale, sans demande a l'usager. -->
     <uses-permission android:name="android.permission.REORDER_TASKS"/>
+    <!-- (30.11.2026, lot 34) souverainete : la cle d'installation (qovi_ins.json,
+         cle logicielle sur Android 6-11) ne part JAMAIS dans la sauvegarde
+         Google Drive ni dans un transfert vers un autre telephone.
+         fullBackupContent = Android 11 et moins ; dataExtractionRules = 12 et plus. -->
     <application
         android:label="Qovi DpW"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:fullBackupContent="@xml/qovi_backup_rules"
+        android:dataExtractionRules="@xml/qovi_data_rules">
         <!-- (06.11.2026, lot 10) singleTask : quand Qovi rouvre DpW par le lien
              de retour, c'est l'instance qui attend le GO qui revient au premier
              plan (jamais une 2e instance dans la tache de Qovi). -->

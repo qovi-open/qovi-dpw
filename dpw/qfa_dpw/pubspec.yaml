@@ -1,7 +1,7 @@
 name: qfa_dpw
 description: Qovi DpW — client du trousseau (Windows, puis Android). Meme code, meme look.
 publish_to: 'none'
-version: 3.7.8+347
+version: 3.8.1+350
 
 environment:
   sdk: '>=3.13.0 <4.0.0'
@@ -12,6 +12,12 @@ dependencies:
     sdk: flutter
   fid_cmp:
     path: ../../shared/fid_cmp/fid_cmp
+  # Lot 34 (TLP.43) : cle par installation et connexion a Qovi, modules
+  # communs avec le GtWc (MPL-2.0).
+  qovi_ins:
+    path: ../../shared/qovi_ins
+  qovi_app:
+    path: ../../shared/qovi_app
   pointycastle: ^3.9.1
   crypto: ^3.0.3
   path_provider: '>=2.1.4 <3.0.0'

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Marc Gandar
-// FILEVER MainActivity.kt · 2026-11-20 · lot 28 (canal dpw/qovi ; lot 27 : W17 retour a l'app d'origine ; lot 25 : dpw/autofill ; lot 21 : W15)
+// FILEVER MainActivity.kt · 2026-11-30 · lot 34 (canal qovi/ins : cle d'installation ; dpw/qovi model) ; lot 28 (canal dpw/qovi ; lot 27 ; lot 25 ; lot 21 : W15)
 package ch.qovi.qfa_dpw
 
 import android.app.ActivityManager
@@ -29,6 +29,9 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Lot 34 (TLP.43) : coffre materiel de la cle d'installation (module
+        // commun shared/qovi_ins, fichier copie tel quel) sur le canal qovi/ins.
+        ch.qovi.qovi_ins.QoviInsKeystore.register(flutterEngine.dartExecutor.binaryMessenger)
         // W14 (lot 20) : « bright » true = luminosite de la fenetre au maximum
         // (pour qu'un lecteur lise le QR de la carte), false = reglage du telephone.
         // Seulement la fenetre de DpW : le reglage du systeme n'est pas touche.
@@ -43,12 +46,14 @@ class MainActivity : FlutterActivity() {
                 result.notImplemented()
             }
         }
-        // Lot 28 : has = Qovi installe sur ce telephone ; open = le lancer
+        // Lot 28 : has = Qovi installe sur ce telephone ; open = le lancer ; lot 34 : model
         // (premier plan : il se connecte, DpW relance le login au retour).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dpw/qovi").setMethodCallHandler { call, result ->
             val i = packageManager.getLaunchIntentForPackage(QOVI)
             when (call.method) {
                 "has" -> result.success(i != null)
+                // Lot 34 : libelle de l'appareil, montre dans le vote et la page Admin du site.
+                "model" -> result.success("${Build.MANUFACTURER} ${Build.MODEL}".trim())
                 "open" -> result.success(
                     if (i == null) false else try {
                         startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

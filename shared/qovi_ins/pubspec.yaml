@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MPL-2.0
+name: qovi_ins
+description: >
+  Cle par installation d'app Qovi (TLP.43) : paire P-256 propre a chaque
+  installation et a chaque couple site x adresse, signature des demandes
+  (InsNew / Ins), dechiffrement de la cle de session remise par CH4.
+  Pur Dart (aucune dependance Flutter) ; le coffre materiel d'Android est
+  branche par l'app via ChannelVault et android/QoviInsKeystore.kt.
+publish_to: 'none'
+version: 0.2.0
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  pointycastle: ^3.9.1
+
+dev_dependencies:
+  test: ^1.25.0

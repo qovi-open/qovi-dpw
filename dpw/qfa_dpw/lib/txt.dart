@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Marc Gandar
-// FILEVER txt.dart · 2026-11-20 · lot 28 (bouton Ouvrir Qovi ; lot 27 : WL retire, chemin Chrome ; lot 25 : W17)
+// FILEVER txt.dart · 2026-11-30 · lot 34 (cle d'installation TLP.43 ; lot 28 : bouton Ouvrir Qovi ; lot 27 ; lot 25 : W17)
 // Tous les textes visibles du client DpW, en quatre langues (decision de
 // Marc 01.11 : les trois langues suisses + anglais US). La langue suit
 // celle de l'appareil (toute autre langue donne l'anglais), sauf si l'usager
@@ -357,4 +357,60 @@ class T {
       'Cerchio: inclina la linea. Centro: spostala. Tocchi la carta per confermare.',
       'Dot: tilt the line. Middle: move it. Tap the card to confirm.');
   static String get cornersOk => _p('Valider', 'Bestätigen', 'Conferma', 'Confirm');
+
+  // ── Lot 34 : cle par installation (TLP.43, textes du contrat §9, identiques au GtWc lot 24) ──
+  static String get insCle => _p('Clé de cet appareil indisponible : impossible de signer la demande.',
+      'Schlüssel dieses Geräts nicht verfügbar: die Anfrage kann nicht signiert werden.',
+      'Chiave di questo dispositivo non disponibile: impossibile firmare la richiesta.',
+      'This device key is unavailable: the request cannot be signed.');
+  static String get insCh5 => _p('Réponse de Qovi illisible pour cet appareil : connexion abandonnée.',
+      'Antwort von Qovi für dieses Gerät unlesbar: Verbindung abgebrochen.',
+      'Risposta di Qovi illeggibile per questo dispositivo: connessione annullata.',
+      'Qovi answer unreadable for this device: connection abandoned.');
+  static String? insKo(String c) => switch (c) {
+        'ins-attente' => _p('Installation en attente de validation par l’administrateur du site. Réessayez ensuite.',
+            'Installation wartet auf die Bestätigung durch den Administrator der Website. Danach erneut versuchen.',
+            'Installazione in attesa di conferma da parte dell’amministratore del sito. Poi riprovi.',
+            'Installation waiting for validation by the site administrator. Try again afterwards.'),
+        'ins-revoquee' || 'ins-expiree' => _p('Cette installation n’est plus autorisée. Reconnectez-vous pour l’enregistrer à nouveau.',
+            'Diese Installation ist nicht mehr zugelassen. Melden Sie sich erneut an, um sie neu zu registrieren.',
+            'Questa installazione non è più autorizzata. Si riconnetta per registrarla di nuovo.',
+            'This installation is no longer allowed. Log in again to register it anew.'),
+        'ins-inconnue' || 'ins-autre' => _p('Installation inconnue pour ce site ou cette adresse. Reconnectez-vous pour l’enregistrer.',
+            'Installation für diese Website oder Adresse unbekannt. Melden Sie sich erneut an, um sie zu registrieren.',
+            'Installazione sconosciuta per questo sito o indirizzo. Si riconnetta per registrarla.',
+            'Installation unknown for this site or address. Log in again to register it.'),
+        'app-non-enregistree' => _p('Application non enregistrée : reconnectez-vous pour l’enregistrer.',
+            'Anwendung nicht registriert: melden Sie sich erneut an, um sie zu registrieren.',
+            'Applicazione non registrata: si riconnetta per registrarla.',
+            'Application not registered: log in again to register it.'),
+        'ins-temps' => _p('L’heure de votre appareil semble fausse : corrigez-la, puis réessayez.',
+            'Die Uhrzeit Ihres Geräts scheint falsch: korrigieren Sie sie und versuchen Sie es erneut.',
+            'L’ora del suo dispositivo sembra sbagliata: la corregga, poi riprovi.',
+            'Your device time seems wrong: correct it, then try again.'),
+        'ins-sig' || 'ins-rejeu' || 'ins-champ' || 'ins-double' || 'ins-err' => _p(
+            'Demande refusée par Qovi ($c) : réessayez.', 'Anfrage von Qovi abgelehnt ($c): erneut versuchen.',
+            'Richiesta rifiutata da Qovi ($c): riprovi.', 'Request refused by Qovi ($c): try again.'),
+        'get-interdit' => _p('Version de l’application trop ancienne : mettez-la à jour.',
+            'Version der Anwendung zu alt: bitte aktualisieren.', 'Versione dell’applicazione troppo vecchia: la aggiorni.',
+            'Application version too old: please update it.'),
+        _ => null,
+      };
+  static String get insKey => _p('Clé de cet appareil', 'Schlüssel dieses Geräts', 'Chiave di questo dispositivo',
+      'This device key');
+  static String insNiveau(String n) => switch (n) {
+        'materiel' => _p('Coffre matériel du téléphone (clé non exportable)',
+            'Hardware-Tresor des Telefons (Schlüssel nicht exportierbar)',
+            'Cassaforte hardware del telefono (chiave non esportabile)',
+            'Phone hardware vault (non-exportable key)'),
+        'systeme' => _p('Protégée par le système, pour votre seul compte sur ce poste',
+            'Vom System geschützt, nur für Ihr Konto auf diesem Gerät',
+            'Protetta dal sistema, solo per il suo account su questo dispositivo',
+            'Protected by the system, for your account on this device only'),
+        'logiciel' => _p('Fichier protégé de l’application (niveau logiciel)',
+            'Geschützte Datei der Anwendung (Software-Ebene)',
+            'File protetto dell’applicazione (livello software)',
+            'Protected application file (software level)'),
+        _ => _p('Indisponible', 'Nicht verfügbar', 'Non disponibile', 'Unavailable'),
+      };
 }

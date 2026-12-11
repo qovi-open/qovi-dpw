@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     (30.11.2026, lot 34) Android 11 et moins : la cle d'installation de Qovi
+     (module qovi_ins) n'entre jamais dans la sauvegarde automatique (Google Drive). -->
+<full-backup-content>
+    <exclude domain="file" path="qovi_ins.json"/>
+    <exclude domain="file" path="qovi_ins.json.tmp"/>
+</full-backup-content>

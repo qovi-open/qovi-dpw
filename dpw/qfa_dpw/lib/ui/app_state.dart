@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Marc Gandar
-// FILEVER app_state.dart · 2026-11-20 · lot 31 (575 : bouton aussi sur iPhone ; lot 30 : lien de la demande a venir ; lot 29)
+// FILEVER app_state.dart · 2026-11-30 · lot 34 (cle d'installation TLP.43 ; lot 31 : 575 aussi sur iPhone ; lot 30 ; lot 29)
 // Etat de l'application. La cle du trousseau vit ICI, en memoire seulement,
 // jusqu'au verrouillage ou a la fermeture de l'app.
 import 'dart:async';
@@ -13,6 +13,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/alone.dart';
+import '../core/ins_app.dart';
 import '../core/rand.dart';
 import '../core/local_cfg.dart';
 import '../env.dart';
@@ -214,7 +215,17 @@ class AppState extends ChangeNotifier {
       status = '';
       qoviHelp = false;
     });
-    final cli = AloneClient(env, c.mobU);
+    // Lot 34 (TLP.43) : la demande est signee par la cle de cette installation.
+    final AloneClient cli;
+    try {
+      cli = AloneClient(env, c.mobU, ins: await insClient());
+    } catch (_) {
+      _set(() {
+        busy = false;
+        error = T.insCle;
+      });
+      return;
+    }
     _cli = cli;
     try {
       _sok = await cli.run(email, (m) => _set(() => status = m), preset: act);

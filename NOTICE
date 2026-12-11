@@ -38,3 +38,13 @@ dpw/qfa_dpw/ios/Runner/Runner-Bridging-Header.h
 dpw/qfa_dpw/ios/RunnerTests/RunnerTests.swift
 Exception: dpw/qfa_dpw/windows/runner/resources/app_icon.ico is the Qovi DpW
 logo (trademark of Marc Gandar, see above), not part of the Flutter templates.
+
+Qovi shared modules
+The following Qovi components are licensed under the Mozilla Public
+License 2.0 (SPDX: MPL-2.0), not under the GPL. Their full source code is
+included, and each module carries its own LICENSE file:
+shared/qovi_ins
+shared/qovi_app
+dpw/qfa_dpw/android/app/src/main/kotlin/ch/qovi/qovi_ins/QoviInsKeystore.kt
+(copy of shared/qovi_ins/android/QoviInsKeystore.kt)
+The module shared/fid_cmp/fid_cmp is licensed under GPL-3.0-or-later.

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MPL-2.0
+name: qovi_app
+description: >
+  Connexion d'une app a Qovi, sans widget : demande de validation signee par
+  la cle de l'installation (POST app, InsNew / Ins), attente du GO sur CH4,
+  bascule vers l'app Qovi, remise de la cle de session Ch5.U (chiffree pour
+  l'installation), codes de refus. L'app garde ses ecrans et ses textes.
+publish_to: 'none'
+version: 0.1.1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  qovi_ins:
+    path: ../qovi_ins
+  fid_cmp:
+    path: ../fid_cmp/fid_cmp
+
+dev_dependencies:
+  test: ^1.25.0

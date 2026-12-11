@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     (30.11.2026, lot 34) Android 12 et plus : la cle d'installation de Qovi
+     (module qovi_ins) n'entre ni dans la sauvegarde cloud ni dans un transfert
+     vers un autre telephone. Un nouveau telephone = une nouvelle installation,
+     enregistree par un vote. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="qovi_ins.json"/>
+        <exclude domain="file" path="qovi_ins.json.tmp"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="qovi_ins.json"/>
+        <exclude domain="file" path="qovi_ins.json.tmp"/>
+    </device-transfer>
+</data-extraction-rules>

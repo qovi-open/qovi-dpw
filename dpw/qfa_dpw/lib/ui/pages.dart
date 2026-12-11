@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Marc Gandar
-// FILEVER pages.dart · 2026-11-20 · lot 32 (clavier lu sur la fenetre, pas sous le Scaffold) ; lot 31 (note au-dessus du clavier ; lot 29 : bouton Ouvrir Qovi ; lot 28 : 575)
+// FILEVER pages.dart · 2026-12-07 · lot 35 (DpW-B1 : New/See/Copy aussi a l'edition) ; lot 34 (niveau de la cle) ; lot 32 (clavier) ; lot 31
 // Les ecrans. Meme code pour Windows et Android : la fenetre Windows a le
 // ratio d'un telephone, donc aucune mise en page "bureau" a part.
 // Planche v3 validee par Marc le 01.11 :
@@ -18,6 +18,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../core/ins_app.dart';
 import '../env.dart';
 import '../txt.dart';
 import '../version.dart';
@@ -677,9 +678,12 @@ class _EditPageState extends State<EditPage> with WidgetsBindingObserver {
     final app = widget.app;
     final eye = _btn(_show ? Icons.visibility_off_outlined : Icons.visibility_outlined,
         _show ? T.hidePass : T.showPass, () => setState(() => _show = !_show));
-    final passActs = _isNew
-        ? [_btn(Icons.autorenew, T.generate, () => setState(() => _pass.text = Entry.newPassword())), eye]
-        : [eye, _btn(Icons.copy, T.copyPass, () => app.copyPass(_cur()))];
+    // Lot 35 (DpW-B1) : les 3 boutons New, See, Copy, a la creation comme a l'edition.
+    final passActs = [
+      _btn(Icons.autorenew, T.generate, () => setState(() => _pass.text = Entry.newPassword())),
+      eye,
+      _btn(Icons.copy, T.copyPass, () => app.copyPass(_cur())),
+    ];
     final noteMode = _noteFocus.hasFocus && _kbOpen;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
@@ -821,6 +825,14 @@ class NetPage extends StatelessWidget {
       ListTile(
         title: Text(T.deviceId),
         subtitle: Text('#${c.mobU.substring(0, 8)}'),
+      ),
+      // Lot 34 (TLP.43) : ou vit la cle de cette installation, dit honnetement.
+      ListTile(
+        title: Text(T.insKey),
+        subtitle: FutureBuilder<String>(
+          future: insNiveau(),
+          builder: (_, s) => Text(s.connectionState == ConnectionState.done ? T.insNiveau(s.data ?? '') : '…'),
+        ),
       ),
       // W12 : version de l'app (lib/version.dart, verifiee contre pubspec.yaml)
       ListTile(
